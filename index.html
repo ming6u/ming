@@ -447,15 +447,29 @@
   @keyframes starPulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.18); opacity: .8; } }
 
   @media (max-width: 1100px) {
-    .bg-moon, .bg-snowman, .bg-presents, .bg-giftpile, .bg-giftbox-l, .bg-giftbox-r { display: none; }
+    .bg-tree-svg { width: 240px; left: -40px; }
+    .bg-reindeer-svg { width: 150px; right: -8px; }
+    .bg-snowman { width: 72px; right: 120px; }
+    .bg-giftpile { width: 150px; left: 40px; }
+    .bg-presents { width: 150px; left: 210px; }
+    .bg-moon { width: 58px; top: 82px; left: 24px; }
+    .bg-giftbox-l, .bg-giftbox-r { display: none; }
   }
   @media (max-width: 900px) {
-    .bg-tree-svg { width: 250px; opacity: .85; }
-    .bg-reindeer-svg { width: 150px; opacity: .85; }
+    .bg-tree-svg { width: 200px; opacity: .8; left: -50px; }
+    .bg-reindeer-svg { width: 120px; opacity: .9; right: -12px; }
+    .bg-snowman { width: 64px; right: 100px; }
+    .bg-giftpile { width: 130px; left: 20px; }
+    .bg-presents { width: 130px; left: 150px; }
+    .bg-moon { width: 52px; top: 80px; left: 18px; }
   }
   @media (max-width: 520px) {
-    .bg-tree-svg { width: 190px; opacity: .55; }
-    .bg-reindeer-svg { display: none; }
+    .bg-tree-svg { width: 160px; opacity: .7; left: -60px; }
+    .bg-reindeer-svg { width: 100px; opacity: .85; right: -16px; }
+    .bg-snowman { width: 52px; right: 86px; }
+    .bg-giftpile { width: 110px; left: 10px; }
+    .bg-presents { width: 110px; left: 128px; opacity: .85; }
+    .bg-moon { width: 44px; top: 74px; left: 12px; }
     .cd-cell { width: 66px; }
     .cd-num { font-size: 28px; }
     .cd-sep { font-size: 24px; }
@@ -1031,6 +1045,10 @@
     setTimeout(() => { wishMsg.classList.add('show'); }, 500);
     burstConfetti(120);
     startMusic();
+    // 吹完蜡烛后，自动滑到礼物盒
+    setTimeout(() => {
+      document.getElementById('gift').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 1600);
   });
 
   // ===== 打开礼物 =====
